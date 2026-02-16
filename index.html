@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فعاليات رمضانية | مركز القبعة الخضراء</title>
+  <meta name="description" content="لعبة تفاعلية عالمية الجمال لفعاليات رمضان مع مركز القبعة الخضراء." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Tajawal"', "system-ui", "sans-serif"],
+            body: ['"Cairo"', "system-ui", "sans-serif"],
+          },
+          colors: {
+            ramadanBg: "#020617",
+            ramadanDark: "#0B1221",
+            ramadanPrimary: "#10b981", // Emerald 500
+            ramadanSecondary: "#f59e0b", // Amber 500
+            ramadanAccent: "#FFD700", // Gold
+            ramadanGold: "#D4AF37",
+          },
+          backgroundImage: {
+            'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+            'glass-gradient': 'linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%)',
+          },
+          boxShadow: {
+            neon: "0 0 20px rgba(16, 185, 129, 0.4)",
+            neonGold: "0 0 20px rgba(212, 175, 55, 0.3)",
+            glass: "0 8px 32px 0 rgba(0, 0, 0, 0.37)",
+            innerLight: "inset 0 0 20px rgba(255, 255, 255, 0.05)",
+          },
+          keyframes: {
+            float: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-10px)" },
+            },
+            floatSlow: {
+              "0%, 100%": { transform: "translateY(0px)" },
+              "50%": { transform: "translateY(-15px)" },
+            },
+            twinkle: {
+              "0%, 100%": { opacity: 0.2, transform: "scale(1)" },
+              "50%": { opacity: 0.8, transform: "scale(1.2)" },
+            },
+            pulseGlow: {
+              "0%, 100%": { opacity: 1, boxShadow: "0 0 20px rgba(16, 185, 129, 0.4)" },
+              "50%": { opacity: 0.8, boxShadow: "0 0 30px rgba(16, 185, 129, 0.6)" },
+            },
+            screenIn: {
+              "0%": { opacity: 0, transform: "translateY(20px) scale(0.98)", filter: "blur(10px)" },
+              "100%": { opacity: 1, transform: "translateY(0) scale(1)", filter: "blur(0)" },
+            },
+            shimmer: {
+              "0%": { backgroundPosition: "200% 0" },
+              "100%": { backgroundPosition: "-200% 0" },
+            },
+            rotateSlow: {
+              "0%": { transform: "rotate(0deg)" },
+              "100%": { transform: "rotate(360deg)" },
+            }
+          },
+          animation: {
+            float: "float 6s ease-in-out infinite",
+            floatSlow: "floatSlow 10s ease-in-out infinite",
+            twinkle: "twinkle 4s ease-in-out infinite",
+            pulseGlow: "pulseGlow 3s ease-in-out infinite",
+            screenIn: "screenIn 0.6s cubic-bezier(0.16, 1, 0.3, 1)",
+            shimmer: "shimmer 3s linear infinite",
+            rotateSlow: "rotateSlow 60s linear infinite",
+          },
+        },
+      },
+    };
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Tajawal:wght@400;700;800&display=swap"
+    rel="stylesheet" />
+  <style>
+    .nice-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .nice-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .nice-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.4);
+      border-radius: 9999px;
+    }
+
+    .glass-card {
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+
+<body
+  class="min-h-screen bg-ramadanBg text-white font-body flex items-center justify-center p-4 sm:p-6 relative overflow-hidden selection:bg-ramadanPrimary/30 selection:text-emerald-200">
+  <!-- Background Layers -->
+  <div class="fixed inset-0 pointer-events-none z-0">
+    <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_#0f2e1f_0%,_#020617_60%)]"></div>
+    <div
+      class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-ramadanPrimary/10 blur-[120px] animate-floatSlow">
+    </div>
+    <div
+      class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-ramadanSecondary/10 blur-[120px] animate-float">
+    </div>
+    <div class="absolute inset-0 overflow-hidden opacity-40">
+      <div class="absolute top-[10%] left-[20%] w-1 h-1 bg-white rounded-full animate-twinkle"></div>
+      <div class="absolute top-[30%] right-[15%] w-1.5 h-1.5 bg-ramadanGold rounded-full animate-twinkle"
+        style="animation-delay: 1s"></div>
+      <div class="absolute bottom-[20%] left-[10%] w-1 h-1 bg-emerald-400 rounded-full animate-twinkle"
+        style="animation-delay: 2.3s"></div>
+    </div>
+    <div class="absolute inset-0 opacity-[0.03]"
+      style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');">
+    </div>
+  </div>
+
+
+
+  <!-- Main Game Container -->
+  <div class="relative w-full max-w-6xl z-10 transition-all duration-500">
+    <div
+      class="relative rounded-[32px] sm:rounded-[48px] border border-white/10 bg-slate-950/60 shadow-[0_0_80px_rgba(0,0,0,0.6)] backdrop-blur-2xl overflow-hidden ring-1 ring-white/5">
+      <div
+        class="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent opacity-70">
+      </div>
+
+      <!-- Header -->
+      <header id="score-board"
+        class="relative z-10 flex items-center justify-between gap-4 px-6 sm:px-8 py-4 sm:py-5 bg-black/40 border-b border-white/5 backdrop-blur-xl">
+        <div class="flex items-center gap-4 min-w-0 group cursor-default">
+          <div class="relative flex-shrink-0">
+            <div
+              class="absolute inset-0 rounded-2xl bg-ramadanPrimary/20 blur-xl opacity-0 group-hover:opacity-100 transition duration-500">
+            </div>
+            <div
+              class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl border border-white/10 bg-white/5 overflow-hidden flex items-center justify-center group-hover:border-ramadanPrimary/50 transition duration-300">
+              <img src="./logo.png" alt="Logo"
+                class="w-full h-full object-contain p-1 opacity-90 group-hover:opacity-100 transition" />
+            </div>
+          </div>
+          <div class="space-y-1">
+            <p class="text-[10px] sm:text-xs text-ramadanGold font-bold uppercase tracking-widest opacity-80">فعاليات
+              رمضانية</p>
+            <p
+              class="text-sm sm:text-base font-display font-bold tracking-wide text-white group-hover:text-emerald-400 transition duration-300">
+              مركز القبعة الخضراء</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-6">
+          <div class="flex items-center gap-3 bg-black/30 rounded-full p-1.5 border border-white/5 shadow-inner">
+            <!-- Red Team -->
+            <div
+              class="flex items-center gap-3 rounded-full bg-gradient-to-r from-red-500/10 to-transparent border border-red-500/20 px-4 py-1.5 hover:border-red-500/40 transition duration-300 group">
+              <div class="flex flex-col items-end leading-none">
+                <span class="text-[10px] text-red-300/70 font-bold uppercase tracking-wider">أحمر</span>
+                <span class="text-xs sm:text-sm font-bold text-red-100 group-hover:text-white transition"
+                  id="team-red-name-header">الفريق الأحمر</span>
+              </div>
+              <span id="team-red-score"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 border border-red-500/30 text-lg font-bold text-white shadow-[0_0_15px_rgba(239,68,68,0.2)] group-hover:shadow-[0_0_20px_rgba(239,68,68,0.4)] transition duration-300">0</span>
+            </div>
+            <div class="w-px h-8 bg-white/5"></div>
+            <!-- Blue Team -->
+            <div
+              class="flex items-center gap-3 rounded-full bg-gradient-to-l from-blue-500/10 to-transparent border border-blue-500/20 px-4 py-1.5 hover:border-blue-500/40 transition duration-300 group">
+              <span id="team-blue-score"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-black/50 border border-blue-500/30 text-lg font-bold text-white shadow-[0_0_15px_rgba(59,130,246,0.2)] group-hover:shadow-[0_0_20px_rgba(59,130,246,0.4)] transition duration-300">0</span>
+              <div class="flex flex-col items-start leading-none">
+                <span class="text-[10px] text-blue-300/70 font-bold uppercase tracking-wider">أزرق</span>
+                <span class="text-xs sm:text-sm font-bold text-blue-100 group-hover:text-white transition"
+                  id="team-blue-name-header">الفريق الأزرق</span>
+              </div>
+            </div>
+          </div>
+          <div class="pl-3 border-r border-white/5">
+            <button id="reset-game-btn"
+              class="hidden sm:inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/10 bg-white/5 text-slate-400 hover:bg-red-500/20 hover:text-red-200 hover:border-red-500/50 hover:shadow-[0_0_15px_rgba(239,68,68,0.3)] transition-all duration-300 group"
+              title="إعادة ضبط اللعبة">
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 transition-transform group-hover:rotate-180 duration-500" fill="none" viewBox="0 0 24 24"
+                stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="py-6 px-4 sm:px-8 space-y-6 min-h-[500px] flex flex-col justify-center relative">
+
+        <!-- Screen: Start -->
+        <section id="screen-start" data-screen class="w-full max-w-4xl mx-auto text-center space-y-10 animate-screenIn">
+          <div class="space-y-4">
+            <div
+              class="inline-flex items-center gap-3 rounded-full border border-ramadanGold/30 bg-ramadanGold/10 px-4 py-1.5 text-xs text-ramadanGold mx-auto shadow-[0_0_20px_rgba(212,175,55,0.1)]">
+              <span class="h-2 w-2 rounded-full bg-ramadanGold animate-pulse"></span>
+              <span class="tracking-wide font-bold">بوابة الترفيه الرمضاني</span>
+            </div>
+            <h1 class="font-display text-5xl sm:text-7xl font-bold leading-tight drop-shadow-2xl">
+              <span
+                class="bg-gradient-to-br from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">فعاليات</span>
+              <span
+                class="bg-gradient-to-br from-ramadanPrimary via-emerald-400 to-emerald-200 bg-clip-text text-transparent drop-shadow-neon">رمضانية</span>
+            </h1>
+            <p class="text-slate-400 text-lg sm:text-xl font-light tracking-wide max-w-lg mx-auto">
+              عيشوا أمتع اللحظات مع مركز القبعة الخضراء في تحدي الحروف المثير
+            </p>
+          </div>
+
+          <div>
+            <button id="start-game-btn"
+              class="group relative inline-flex items-center gap-4 rounded-full bg-gradient-to-r from-ramadanPrimary to-emerald-600 px-10 py-5 text-xl font-bold text-white shadow-neon hover:shadow-[0_0_60px_rgba(34,197,94,0.6)] hover:scale-105 active:scale-95 transition-all duration-300 overflow-hidden">
+              <span
+                class="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 ease-in-out"></span>
+              <span>ابدأ التحدي الآن</span>
+              <span
+                class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/20 group-hover:bg-white/30 transition">
+                <svg class="w-4 h-4 text-white" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Screen: Setup -->
+        <section id="screen-setup" data-screen class="hidden w-full max-w-4xl mx-auto space-y-6 animate-screenIn">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-white drop-shadow-md">إعداد الفرق</h2>
+              <p class="text-slate-400 text-sm mt-1">قم بتسمية الفرق المتنافسة</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">01 / 04
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6">
+            <!-- Red Team Card -->
+            <div class="glass-card rounded-3xl p-6 relative group overflow-hidden">
+              <div
+                class="absolute -top-10 -left-10 w-32 h-32 bg-red-500/20 blur-[60px] rounded-full group-hover:bg-red-500/30 transition duration-500">
+              </div>
+              <div class="relative z-10 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-red-400 uppercase tracking-widest">الفريق الأول</span>
+                  <div class="w-2 h-2 rounded-full bg-red-500 box-shadow-[0_0_10px_red]"></div>
+                </div>
+                <input id="team-red-name-input" type="text"
+                  class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-lg font-bold text-white placeholder-white/20 focus:outline-none focus:border-red-500/50 focus:ring-1 focus:ring-red-500/50 transition"
+                  placeholder="اسم الفريق الأحمر..." />
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                  <span>النقاط:</span>
+                  <span id="team-red-score-setup" class="text-white font-mono text-lg">0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Blue Team Card -->
+            <div class="glass-card rounded-3xl p-6 relative group overflow-hidden">
+              <div
+                class="absolute -top-10 -right-10 w-32 h-32 bg-blue-500/20 blur-[60px] rounded-full group-hover:bg-blue-500/30 transition duration-500">
+              </div>
+              <div class="relative z-10 space-y-4">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold text-blue-400 uppercase tracking-widest">الفريق الثاني</span>
+                  <div class="w-2 h-2 rounded-full bg-blue-50 box-shadow-[0_0_10px_blue]"></div>
+                </div>
+                <input id="team-blue-name-input" type="text"
+                  class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-lg font-bold text-white placeholder-white/20 focus:outline-none focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/50 transition"
+                  placeholder="اسم الفريق الأزرق..." />
+                <div class="flex items-center gap-2 text-xs text-slate-400">
+                  <span>النقاط:</span>
+                  <span id="team-blue-score-setup" class="text-white font-mono text-lg">0</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-center pt-4">
+            <button id="to-letter-screen-btn"
+              class="inline-flex items-center gap-3 rounded-full bg-white/10 border border-white/10 px-8 py-3 text-sm font-bold hover:bg-white/20 hover:scale-105 active:scale-95 transition-all">
+              <span>التالي: اختيار الحرف</span>
+              <span class="text-lg">→</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Screen: Letter -->
+        <section id="screen-letter" data-screen class="hidden w-full max-w-5xl mx-auto space-y-6 animate-screenIn">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-white drop-shadow-md">اختر الحرف</h2>
+              <p class="text-slate-400 text-sm mt-1">اختر حرفاً لبدء الجولة الحماسية</p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-400 font-mono">02 / 04
+            </div>
+          </div>
+
+          <div id="letters-grid" class="grid grid-cols-6 sm:grid-cols-7 gap-3 mt-4">
+            <!-- Filled by JS -->
+          </div>
+
+          <div class="flex items-center justify-between pt-4">
+            <button id="back-to-setup-btn"
+              class="text-slate-400 hover:text-white text-sm transition flex items-center gap-2">← رجوع</button>
+          </div>
+        </section>
+
+        <!-- Screen: Category -->
+        <section id="screen-category" data-screen class="hidden w-full max-w-4xl mx-auto space-y-6 animate-screenIn">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-display text-3xl font-bold text-white drop-shadow-md">اختر الفئة</h2>
+            </div>
+            <div class="glass-card px-6 py-3 rounded-2xl flex items-center gap-4 border-ramadanPrimary/30 shadow-neon">
+              <span class="text-sm text-slate-300">الحرف المختار</span>
+              <span id="chosen-letter-display"
+                class="font-display font-bold text-3xl text-ramadanPrimary block leading-none pt-1"></span>
+            </div>
+          </div>
+
+          <div id="categories-list" class="grid sm:grid-cols-2 gap-4 mt-2">
+            <!-- Filled by JS -->
+          </div>
+
+          <!-- Manage Categories -->
+          <div class="mt-8 pt-6 border-t border-white/5">
+            <div class="bg-black/20 rounded-2xl p-4 border border-white/5">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="text-sm font-bold text-slate-300">إدارة الفئات الخاصة</h3>
+              </div>
+              <div class="flex gap-3 mb-3">
+                <input id="new-category-input" type="text"
+                  class="flex-1 bg-black/40 border border-white/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:border-ramadanPrimary/50"
+                  placeholder="أضف فئة جديدة..." />
+                <button id="add-category-btn"
+                  class="bg-ramadanPrimary/20 text-ramadanPrimary border border-ramadanPrimary/30 rounded-lg px-4 py-2 text-sm font-bold hover:bg-ramadanPrimary hover:text-black transition">إضافة</button>
+              </div>
+              <div id="categories-manage-list" class="nice-scroll max-h-32 overflow-y-auto space-y-2">
+                <!-- Filled by JS -->
+              </div>
+            </div>
+          </div>
+          <button id="back-to-letter-btn"
+            class="text-slate-400 hover:text-white text-sm transition flex items-center gap-2 mt-4">← رجوع</button>
+        </section>
+
+        <!-- Screen: Team Turn -->
+        <section id="screen-team-turn" data-screen
+          class="hidden w-full max-w-5xl mx-auto space-y-8 animate-screenIn text-center">
+          <div class="space-y-2">
+            <h2 class="font-display text-2xl text-slate-300">من سيواجه التحدي؟</h2>
+            <div
+              class="inline-flex items-center gap-4 bg-white/5 border border-white/10 rounded-full px-8 py-4 backdrop-blur-md shadow-glass mx-auto">
+              <span id="turn-letter"
+                class="font-display font-bold text-5xl text-ramadanPrimary drop-shadow-neon"></span>
+              <span class="text-3xl text-slate-500">×</span>
+              <span id="turn-category" class="font-display font-bold text-3xl text-white"></span>
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-6 max-w-2xl mx-auto mt-6">
+            <button id="choose-red-team-btn"
+              class="group relative rounded-3xl border border-red-500/30 bg-gradient-to-b from-red-900/40 to-black/60 p-8 hover:scale-105 transition-all duration-300 overflow-hidden text-center">
+              <div
+                class="absolute inset-0 bg-red-500/10 blur-xl opacity-0 group-hover:opacity-100 transition duration-500">
+              </div>
+              <div class="relative z-10">
+                <span class="block text-xs font-bold text-red-500 uppercase tracking-widest mb-2">الفريق</span>
+                <span id="team-red-name-turn"
+                  class="font-display text-3xl font-bold text-white group-hover:text-red-200 transition">الفريق
+                  الأحمر</span>
+              </div>
+            </button>
+            <button id="choose-blue-team-btn"
+              class="group relative rounded-3xl border border-blue-500/30 bg-gradient-to-b from-blue-900/40 to-black/60 p-8 hover:scale-105 transition-all duration-300 overflow-hidden text-center">
+              <div
+                class="absolute inset-0 bg-blue-500/10 blur-xl opacity-0 group-hover:opacity-100 transition duration-500">
+              </div>
+              <div class="relative z-10">
+                <span class="block text-xs font-bold text-blue-500 uppercase tracking-widest mb-2">الفريق</span>
+                <span id="team-blue-name-turn"
+                  class="font-display text-3xl font-bold text-white group-hover:text-blue-200 transition">الفريق
+                  الأزرق</span>
+              </div>
+            </button>
+          </div>
+          <button id="back-to-category-btn"
+            class="text-slate-400 hover:text-white text-sm transition inline-flex items-center gap-2 mx-auto">← تغيير
+            الفئة</button>
+        </section>
+
+        <!-- Screen: Timer -->
+        <section id="screen-timer" data-screen
+          class="hidden w-full max-w-4xl mx-auto space-y-8 animate-screenIn text-center">
+
+          <div class="flex flex-col items-center gap-2">
+            <span class="text-sm font-bold text-slate-400 uppercase tracking-widest">الدور على</span>
+            <h2 id="current-team-name" class="font-display text-4xl font-bold text-white drop-shadow-md"></h2>
+          </div>
+
+          <div
+            class="bg-white/5 border border-white/10 rounded-2xl p-4 inline-flex items-center gap-6 mx-auto backdrop-blur-sm">
+            <div class="text-center">
+              <span class="block text-xs text-slate-500">الحرف</span>
+              <span id="timer-letter" class="font-display text-2xl font-bold text-ramadanPrimary"></span>
+            </div>
+            <div class="w-px h-8 bg-white/10"></div>
+            <div class="text-center">
+              <span class="block text-xs text-slate-500">الفئة</span>
+              <span id="timer-category" class="font-display text-xl font-bold text-white"></span>
+            </div>
+          </div>
+
+          <!-- Timer Circle -->
+          <div class="relative w-64 h-64 mx-auto my-6">
+            <div class="absolute inset-0 rounded-full bg-ramadanPrimary/5 blur-3xl animate-pulseGlow"></div>
+            <svg class="w-full h-full -rotate-90 drop-shadow-2xl" viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="45" stroke="rgba(255,255,255,0.05)" stroke-width="6" fill="none" />
+              <circle id="timer-circle" cx="50" cy="50" r="45" stroke="#10b981" stroke-width="6" fill="none"
+                stroke-linecap="round" stroke-dasharray="283" stroke-dashoffset="0"
+                class="transition-all duration-1000 ease-linear" />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-number"
+                class="font-display text-7xl font-bold text-white tabular-nums drop-shadow-2xl">10</span>
+              <span class="text-xs text-slate-400 font-bold uppercase tracking-widest mt-2">ثانية</span>
+            </div>
+          </div>
+
+          <!-- Timer Controls -->
+          <div class="space-y-6">
+            <div class="flex items-center justify-center gap-4">
+              <label class="text-xs text-slate-400 font-bold">المدة:</label>
+              <input id="timer-duration-input" type="number" value="10" min="3" max="120"
+                class="w-20 bg-black/40 border border-white/10 rounded-lg px-2 py-1 text-center font-bold text-white focus:border-ramadanPrimary/50 outline-none" />
+            </div>
+
+            <button id="start-timer-btn"
+              class="group relative inline-flex items-center gap-3 rounded-full bg-ramadanSecondary px-10 py-4 text-xl font-bold text-white shadow-[0_0_30px_rgba(245,158,11,0.4)] hover:shadow-[0_0_50px_rgba(245,158,11,0.6)] hover:scale-105 transition-all">
+              <span>انطلاق المؤقت</span>
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </button>
+
+            <div id="timer-result-actions" class="hidden flex gap-4 justify-center animate-screenIn">
+              <button id="correct-answer-btn"
+                class="bg-emerald-500 hover:bg-emerald-400 text-black px-8 py-3 rounded-2xl font-bold shadow-neon transition transform hover:-translate-y-1">✓
+                إجابة صحيحة</button>
+              <button id="wrong-answer-btn"
+                class="bg-red-500 hover:bg-red-400 text-white px-8 py-3 rounded-2xl font-bold shadow-[0_0_20px_rgba(239,68,68,0.4)] transition transform hover:-translate-y-1">✕
+                إجابة خاطئة</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Developer Credit -->
+        <div class="mt-auto pt-8 flex justify-center opacity-60 hover:opacity-100 transition">
+          <div class="text-center text-xs">
+            <p class="text-slate-400">تصميم وتطوير</p>
+            <p class="font-display font-bold text-ramadanPrimary mt-1 text-sm">جعفر صادق رحيم</p>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-4 text-center pb-4 relative z-10">
+      <p class="text-[10px] text-slate-500">© 2026 جميع الحقوق محفوظة لمركز القبعة الخضراء</p>
+    </footer>
+  </div>
+
+  <!-- Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+
+</html>
